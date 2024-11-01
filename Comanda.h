@@ -15,15 +15,17 @@ protected:
 public:
     // TODO: de implementat
     Comanda() = default;
-    Comanda(int id, int zi, int luna, int an, Produs* produse, int nrProduse);
+    Comanda(int id, int zi, int luna, int an, int nrProduse);
     Comanda(const Comanda& c);
-    
+
     int getId();
     int getZi();
     int getLuna();
     int getAn();
     int getNrProduse();
     Produs* getProduse();
+
+    void setProdus(int index, const char* denumire, float pret, int cantitate);
 
     void setZi(const int zi);
     void setLuna(const int luna);
@@ -32,6 +34,8 @@ public:
     void setProduse(Produs* produse);
 
     Comanda& operator=(const Comanda& c);
+
+    friend std::ostream& operator<<(std::ostream& out, const Comanda& c);
 
     ~Comanda();
 };

@@ -7,6 +7,7 @@ using namespace std;
 
 Produs::Produs(const int id, const char* denumire, const float pret, const int cantitate) : id(id), cantitate(cantitate), pret(pret)
 {
+    cout << "s a initializat const de copiere pt produs";
 	strcpy(this->denumire, denumire);
 	/*if (denumire != NULL)
 	{
