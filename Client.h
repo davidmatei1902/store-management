@@ -2,6 +2,8 @@
 #define CLIENT_H
 
 #include "Comanda.h"
+#include <ostream>
+#include <istream>
 
 class Client {
 private:

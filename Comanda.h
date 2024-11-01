@@ -2,17 +2,38 @@
 #define COMANDA_H
 
 #include "Produs.h"
+#include <ostream>
+#include <istream>
 
-class Comanda {
+class Comanda : public Produs {
 protected:
-    int id;
-    int zi, luna, an;             // Data comenzii
-    int nrProduse;                // Numarul total de produse din comanda
-    Produs* produse;              // Vector alocat dinamic pentru produsele din comanda
+    int id = 0;
+    int zi = 0, luna = 0, an = 0;             // Data comenzii
+    int nrProduse = 0;                        // Numarul total de produse din comanda
+    Produs* produse = NULL;                   // Vector alocat dinamic pentru produsele din comanda
 
 public:
-
     // TODO: de implementat
+    Comanda() = default;
+    Comanda(int id, int zi, int luna, int an, Produs* produse, int nrProduse);
+    Comanda(const Comanda& c);
+    
+    int getId();
+    int getZi();
+    int getLuna();
+    int getAn();
+    int getNrProduse();
+    Produs* getProduse();
+
+    void setZi(const int zi);
+    void setLuna(const int luna);
+    void setAn(const int an);
+    void setNrProduse(const int nrProduse);
+    void setProduse(Produs* produse);
+
+    Comanda& operator=(const Comanda& c);
+
+    ~Comanda();
 };
 
 #endif
