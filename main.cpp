@@ -19,6 +19,12 @@ int main(int argc, char* argv[])
     ifstream fProduse(argv[1]);
     ifstream fClienti(argv[2]);
 
+    char outStocRamas[50] = "output_stoc_ramas.txt";
+    char outComenzi[50] = "output_comenzi.txt";
+
+    ofstream fOutStocRamas(outStocRamas);
+    ofstream fOutComenzi(outComenzi);
+
     /// merge :D
     // ce citim din fisierul produse.txt (argv[1]) este practic o comanda, dpdv al claselor
     Comanda stoculMagazinului = citireStoc(fProduse);
@@ -26,7 +32,7 @@ int main(int argc, char* argv[])
 
     // citirea tuturor clientilor din comenzi.txt, argv[2]
     int numarClienti = 0;
-    Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului);
+    Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului,fOutComenzi);
     for(int i = 0 ; i < numarClienti; i++)
     {
         cout << totalClienti[i];
@@ -40,11 +46,6 @@ int main(int argc, char* argv[])
     //fProduse.close();
     //fClienti.close();
 
-    char outStocRamas[50] = "output_stoc_ramas.txt";
-    char outComenzi[50] = "output_comenzi.txt";
-
-    ofstream fOutStocRamas(outStocRamas);
-    ofstream fOutComenzi(outComenzi);
 
     for(int i = 0 ; i < numarClienti ; i++)
     {

@@ -51,13 +51,19 @@ Comanda citireStoc(std::ifstream &file)
     return stocMagazin;
 }
 
-Client* citireClienti(ifstream& file, int* numberOfClientsSentToMain,Comanda& stocMagazin)
+Client* citireClienti(ifstream& file, int* numberOfClientsSentToMain,Comanda& stocMagazin, ofstream& out)
 {
     int numberOfClients;
     file >> numberOfClients;
+    if (file.fail())
+    {
+        out << "Nu exista clienti in magazin." << endl;
+        return NULL; // Return an empty Comanda or handle the error
+    }
+
     file.ignore();
 
-    // to be sent to nain
+    // to be sent to main
     *numberOfClientsSentToMain = numberOfClients;
 
     Client* clienti = new Client[numberOfClients];

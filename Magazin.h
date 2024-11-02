@@ -3,4 +3,4 @@
 using namespace std;
 
 Comanda citireStoc(ifstream& file);
-Client* citireClienti(ifstream& file,int* numberOfClientSentToMain,Comanda& stocMagazin);
+Client* citireClienti(ifstream& file,int* numberOfClientSentToMain,Comanda& stocMagazin,ofstream& out);
