@@ -7,10 +7,11 @@
 
 using namespace std;
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
 
-   /* std::cout << argv[1] << std::endl;
-    std::cout << argv[2] << std::endl;*/
+    /* std::cout << argv[1] << std::endl;
+     std::cout << argv[2] << std::endl;*/
 
     //TODO: nu scrieti cod functional aici, implementati clasele sau functii care sa rezolve
     // pastrati main-ul cat mai curat si simplu de inteles
@@ -21,7 +22,7 @@ int main(int argc, char* argv[]) {
     /// merge :D
     // ce citim din fisierul produse.txt (argv[1]) este practic o comanda, dpdv al claselor
     Comanda stoculMagazinului = citireStoc(fProduse);
-    cout << stoculMagazinului;
+    //cout << stoculMagazinului;
 
     // citirea tuturor clientilor din comenzi.txt, argv[2]
     int numarClienti = 0;
@@ -29,7 +30,10 @@ int main(int argc, char* argv[]) {
     for(int i = 0 ; i < numarClienti; i++)
     {
         cout << totalClienti[i];
-        cout << "\n";
+        if(i!=numarClienti-1)
+        {
+            cout << "\n\n";
+        }
     }
 
 
@@ -45,22 +49,27 @@ int main(int argc, char* argv[]) {
     for(int i = 0 ; i < numarClienti ; i++)
     {
         fOutComenzi << totalClienti[i];
-        fOutComenzi << "\n";
+        if(i!=numarClienti-1)
+        {
+            fOutComenzi << "\n\n";
+        }
     }
 
-   /* Produs p1(1, "ana", 2, 3);
-    Produs p(p1);
-    p1.printProdus();
-    p.printProdus();
+    fOutComenzi.close();
 
-    Produs p2 = p1;
-    p2.printProdus();
+    /* Produs p1(1, "ana", 2, 3);
+     Produs p(p1);
+     p1.printProdus();
+     p.printProdus();
 
-    Produs p3;
-    p3.printProdus();
-    cout << p1;
+     Produs p2 = p1;
+     p2.printProdus();
 
-   */
+     Produs p3;
+     p3.printProdus();
+     cout << p1;
+
+    */
 
     Comanda c;
     return 0;

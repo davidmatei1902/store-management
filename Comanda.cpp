@@ -4,8 +4,9 @@
 using namespace std;
 // implementare clasa Comanda
 
-Comanda::Comanda(int id, int zi, int luna, int an, int nrProduse) : id(id), zi(zi), luna(luna), an(an), nrProduse(nrProduse)
+Comanda::Comanda(int id, int zi, int luna, int an, int nrProduse) : zi(zi), luna(luna), an(an), nrProduse(nrProduse)
 {
+    this->id = id;
     if (nrProduse > 0)
     {
         this->produse = new Produs[nrProduse];
@@ -93,7 +94,6 @@ Comanda &Comanda::operator=(const Comanda &c)
         return *this;
     }
 
-    //
     // this->Produs::operator=(c);
 
     this->id = c.id;

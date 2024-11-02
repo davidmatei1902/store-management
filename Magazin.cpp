@@ -84,21 +84,14 @@ Client* citireClienti(ifstream& file, int* numberOfClientsSentToMain,Comanda& st
             float pret = gasestePret(stocMagazin,obiect);
             comandaClient.setProdus(j,obiect,pret,numarDorit);
 
-
-            // id = 0
-            // numele e bun
-            // pret = 0;
-            // cantitate e bun
-            //cout << comandaClient.getProdus(j)<< "\n";
-            //cout << "\n";
-
             //cout << obiect << " " << numarDorit << "\n";
         }
 
-        // AICI PROBLEMA
+        //cout << "Id: " << comandaClient.getId()<< "\n";
         clienti[i].setComanda(comandaClient);
+        Comanda c = clienti[i].getComanda();
+        //cout << c.getId() << "\n";
 
-        //here output the wrong comanda, with 0 gibberish and stuff
         //cout << clienti[i].getComanda();
     }
     return clienti;

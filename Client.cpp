@@ -35,6 +35,7 @@ void Client::setComanda(const Comanda &comanda)
 {
     // cout << "\nComanda primita: " << comanda << "\n";
     this->comanda = comanda;
+    //cout << "Id:" << this->comanda.getId() << "\n";
     // cout << "Comanda copiata:" << this->comanda << "\n";
 }
 
@@ -43,18 +44,18 @@ std::ostream &operator<<(std::ostream &out, const Client &c)
     Comanda comanda = c.comanda;
 
     out << "Nume: " << c.nume << "\n";
-    out << "Comanda ID: " << c.id << "\n";
-    out << "Data Comenzii:" << comanda.getZi() << "/" << comanda.getLuna() << "/" << comanda.getAn() << "\n";
-    out << "Produse Comandate:" << "\n";
+    out << "Comanda ID: " << comanda.getId() << "\n";
+    out << "Data comenzii: " << comanda.getZi() << "/" << comanda.getLuna() << "/" << comanda.getAn() << "\n";
+    out << "Produse comandate:" << "\n";
 
     float sum = 0;
     for (int i = 0; i < comanda.getNrProduse(); i++)
     {
         Produs p = comanda.getProdus(i);
-        out << p.getCantitate() << " X " << p.getDenumire() << "(" << p.getPret() << ")" << "\n";
+        out << p.getCantitate() << " X " << p.getDenumire() << " (" << p.getPret() << ")" << "\n";
         sum += p.getPret() * p.getCantitate();
     }
-    out << "Total Comanda: " << sum << " RON" << "\n";
+    out << "Total comanda: " << sum << " RON";
     return out;
 }
 
