@@ -18,11 +18,35 @@ int main(int argc, char* argv[]) {
     ifstream fProduse(argv[1]);
     ifstream fClienti(argv[2]);
 
-    // ce citim din fisierul produse.txt este practic o comanda, doar ca nu avem zi/luna/an
+    /// merge :D
+    // ce citim din fisierul produse.txt (argv[1]) este practic o comanda, dpdv al claselor
     Comanda stoculMagazinului = citireStoc(fProduse);
-
     cout << stoculMagazinului;
-    //printf("%s",argv[1]);
+
+    // citirea tuturor clientilor din comenzi.txt, argv[2]
+    int numarClienti = 0;
+    Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului);
+    for(int i = 0 ; i < numarClienti; i++)
+    {
+        cout << totalClienti[i];
+        cout << "\n";
+    }
+
+
+    //fProduse.close();
+    //fClienti.close();
+
+    char outStocRamas[50] = "output_stoc_ramas.txt";
+    char outComenzi[50] = "output_comenzi.txt";
+
+    ofstream fOutStocRamas(outStocRamas);
+    ofstream fOutComenzi(outComenzi);
+
+    for(int i = 0 ; i < numarClienti ; i++)
+    {
+        fOutComenzi << totalClienti[i];
+        fOutComenzi << "\n";
+    }
 
    /* Produs p1(1, "ana", 2, 3);
     Produs p(p1);

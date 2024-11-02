@@ -17,6 +17,7 @@ public:
     Produs() = default;
     Produs(const int id, const char* denumire, const float pret, const int cantitate);
     Produs(const Produs& p);
+    Produs(int value) : id(value) {};
 
     const int getId();
     const char* getDenumire();

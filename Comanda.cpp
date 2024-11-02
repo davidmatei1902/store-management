@@ -14,11 +14,11 @@ Comanda::Comanda(int id, int zi, int luna, int an, int nrProduse) : id(id), zi(z
 
 Comanda::Comanda(const Comanda &c) : id(c.id), zi(c.zi), luna(c.luna), an(c.an), nrProduse(c.nrProduse)
 {
-    this->produse = new Produs[c.nrProduse];
+    produse = new Produs[nrProduse];
 
-    for (int i = 0; i < c.nrProduse; i++)
+    for (int i = 0; i < nrProduse; i++)
     {
-        this->produse[i] = produse[i];
+        this->produse[i] = c.produse[i];
     }
 }
 
@@ -46,7 +46,10 @@ Produs *Comanda::getProduse()
 {
     return produse;
 }
-
+void Comanda::setId(const int id)
+{
+    this->id = id;
+}
 void Comanda::setZi(const int zi)
 {
     this->zi = zi;
@@ -91,7 +94,7 @@ Comanda &Comanda::operator=(const Comanda &c)
     }
 
     //
-    this->Produs::operator=(c);
+    // this->Produs::operator=(c);
 
     this->id = c.id;
     this->zi = c.zi;
@@ -111,7 +114,7 @@ Comanda &Comanda::operator=(const Comanda &c)
 
 std::ostream &operator<<(std::ostream &out, const Comanda &c)
 {
-    out << "\nComanda Id:" << c.id << "\n";
+    out << "\nComanda Id: " << c.id << "\n";
     out << "Data Comenzii: " << c.zi << "/" << c.luna << "/" << c.an << "\n";
     out << "Produse Comandate:" << "\n";
     for (int i = 0; i < c.nrProduse; i++)
@@ -119,6 +122,16 @@ std::ostream &operator<<(std::ostream &out, const Comanda &c)
         out << c.produse[i];
     }
     out << "\n";
+    return out;
+}
+
+Produs Comanda::getProdus(int index)
+{
+    if (index < 0 || index > nrProduse)
+    {
+        cout << "err, out of bound";
+    }
+    return produse[index];
 }
 
 Comanda::~Comanda()

@@ -2,4 +2,5 @@
 
 using namespace std;
 
-Comanda citireStoc(std::ifstream& file);
+Comanda citireStoc(ifstream& file);
+Client* citireClienti(ifstream& file,int* numberOfClientSentToMain,Comanda& stocMagazin);

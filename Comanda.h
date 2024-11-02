@@ -24,9 +24,10 @@ public:
     int getAn();
     int getNrProduse();
     Produs* getProduse();
+    Produs getProdus(int index);
 
     void setProdus(int index, const char* denumire, float pret, int cantitate);
-
+    void setId(const int id);
     void setZi(const int zi);
     void setLuna(const int luna);
     void setAn(const int an);
