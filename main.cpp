@@ -33,6 +33,11 @@ int main(int argc, char* argv[])
     // citirea tuturor clientilor din comenzi.txt, argv[2]
     int numarClienti = 0;
     Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului,fOutComenzi);
+    fOutStocRamas << "Stoc ramas";
+    if(totalClienti== NULL)
+    {
+        return 0;
+    }
     for(int i = 0 ; i < numarClienti; i++)
     {
         cout << totalClienti[i];
@@ -41,12 +46,6 @@ int main(int argc, char* argv[])
             cout << "\n\n";
         }
     }
-
-
-    //fProduse.close();
-    //fClienti.close();
-
-
     for(int i = 0 ; i < numarClienti ; i++)
     {
         fOutComenzi << totalClienti[i];
