@@ -28,14 +28,21 @@ int main(int argc, char* argv[])
     /// merge :D
     // ce citim din fisierul produse.txt (argv[1]) este practic o comanda, dpdv al claselor
     Comanda stoculMagazinului = citireStoc(fProduse);
+
+    // daca id ul este 0, adica daca n am citit bine
+    if(stoculMagazinului.getId() == -2)
+    {
+        fOutComenzi << "Nu exista clienti in magazin.";
+        return 0;
+    }
     //cout << stoculMagazinului;
 
     // citirea tuturor clientilor din comenzi.txt, argv[2]
     int numarClienti = 0;
     Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului,fOutComenzi);
-    fOutStocRamas << "Stoc ramas";
     if(totalClienti== NULL)
     {
+        fOutStocRamas << "Stoc ramas";
         return 0;
     }
     for(int i = 0 ; i < numarClienti; i++)

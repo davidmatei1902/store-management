@@ -28,6 +28,10 @@ Comanda citireStoc(std::ifstream &file)
 
     // problem here
     file >> numberOfProducts;
+    if (file.fail())
+    {
+        return Comanda(); // Return an empty Comanda
+    }
     file.ignore();
     cout << "Products number:" << numberOfProducts << endl;
 
@@ -57,10 +61,11 @@ Client* citireClienti(ifstream& file, int* numberOfClientsSentToMain,Comanda& st
     file >> numberOfClients;
     if (file.fail())
     {
-        out << "Nu exista clienti in magazin." << endl;
+        cout << "n avem clienti";
+        ///out << "Nu exista clienti in magazin." << endl;
         return NULL; // Return an empty Comanda or handle the error
     }
-
+    cout << "sal";
     file.ignore();
 
     // to be sent to main
