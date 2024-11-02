@@ -33,14 +33,13 @@ int main(int argc, char* argv[])
     if(stoculMagazinului.getId() == -2)
     {
         fOutComenzi << "Nu exista clienti in magazin.";
-        return 0;
     }
     //cout << stoculMagazinului;
 
     // citirea tuturor clientilor din comenzi.txt, argv[2]
     int numarClienti = 0;
     Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului,fOutComenzi);
-    if(totalClienti== NULL)
+    if(totalClienti == NULL)
     {
         fOutStocRamas << "Stoc ramas";
         return 0;
