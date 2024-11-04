@@ -1,4 +1,5 @@
 #include <iostream>
+#include <ostream>
 #include "Comanda.h"
 
 using namespace std;
@@ -125,13 +126,26 @@ std::ostream &operator<<(std::ostream &out, const Comanda &c)
     return out;
 }
 
-Produs Comanda::getProdus(int index)
+Produs &Comanda::getProdus(int index)
 {
     if (index < 0 || index > nrProduse)
     {
         cout << "err, out of bound";
     }
     return produse[index];
+}
+
+void Comanda::afiseazaStocRamas(ostream &out)
+{
+    for (int i = 0; i < this->nrProduse; i++)
+    {
+        Produs produsCurent = this->produse[i];
+        out << i << ". " << produsCurent.getDenumire() << ": " << produsCurent.getCantitate() << ", " << "Pret: " << produsCurent.getPret();
+        if (i < this->nrProduse - 1)
+        {
+            out << "\n";
+        }
+    }
 }
 
 Comanda::~Comanda()

@@ -51,7 +51,7 @@ std::ostream &operator<<(std::ostream &out, const Client &c)
     float sum = 0;
     for (int i = 0; i < comanda.getNrProduse(); i++)
     {
-        Produs p = comanda.getProdus(i);
+        Produs& p = comanda.getProdus(i);
         out << p.getCantitate() << " X " << p.getDenumire() << " (" << p.getPret() << ")" << "\n";
         sum += p.getPret() * p.getCantitate();
     }

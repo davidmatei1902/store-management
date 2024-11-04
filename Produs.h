@@ -7,11 +7,11 @@
 #include <istream>
 
 class Produs {
-    const int id = 0;           // Cod unic al produsului
+    static int nextId;
+    const int id = nextId++;           // Cod unic al produsului
     char denumire[50] = "";      // Denumirea produsului (șir de caractere)
     float pret = 0;             // Prețul produsului
     int cantitate = 0;          // Cantitatea pe stoc a produsului
-
 public:
     // TODO: de implementat
     Produs() = default;

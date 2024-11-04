@@ -7,17 +7,12 @@
 
 using namespace std;
 
-int main(int argc, char* argv[])
+int Produs::nextId = 0;
+
+int main(int argc, char *argv[])
 {
-
-    /* std::cout << argv[1] << std::endl;
-     std::cout << argv[2] << std::endl;*/
-
-    //TODO: nu scrieti cod functional aici, implementati clasele sau functii care sa rezolve
-    // pastrati main-ul cat mai curat si simplu de inteles
-
-    ifstream fProduse(argv[1]);
-    ifstream fClienti(argv[2]);
+    ifstream fProduse(argv[1]); // produse.txt
+    ifstream fClienti(argv[2]); // clienti.txt
 
     char outStocRamas[50] = "output_stoc_ramas.txt";
     char outComenzi[50] = "output_comenzi.txt";
@@ -25,58 +20,70 @@ int main(int argc, char* argv[])
     ofstream fOutStocRamas(outStocRamas);
     ofstream fOutComenzi(outComenzi);
 
-    /// merge :D
-    // ce citim din fisierul produse.txt (argv[1]) este practic o comanda, dpdv al claselor
+    // Citirea stocului inițial din fisierul produse.txt
     Comanda stoculMagazinului = citireStoc(fProduse);
 
-    // daca id ul este 0, adica daca n am citit bine
-    if(stoculMagazinului.getId() == -2)
+    // Verificăm dacă am citit corect stocul
+    /**if (stoculMagazinului.getId() == -2 )
     {
         fOutComenzi << "Nu exista clienti in magazin.";
-    }
-    //cout << stoculMagazinului;
+        fOutStocRamas << "Stoc ramas";
+        return 0;
+    }*/
+    cout << stoculMagazinului;
 
-    // citirea tuturor clientilor din comenzi.txt, argv[2]
+    // Citirea clienților din fisierul clienti.txt
     int numarClienti = 0;
-    Client* totalClienti = citireClienti(fClienti,&numarClienti,stoculMagazinului,fOutComenzi);
-    if(totalClienti == NULL)
+    Client *totalClienti = citireClienti(fClienti, &numarClienti, stoculMagazinului, fOutComenzi);
+
+    // stocMagazin.id == -2 => stocul este gol, constructor default |||||| numarClienti e 0
+    if (stoculMagazinului.getId() == -2 && numarClienti == 0)
     {
+        fOutComenzi << "Nu exista clienti in magazin.";
         fOutStocRamas << "Stoc ramas";
         return 0;
     }
-    for(int i = 0 ; i < numarClienti; i++)
+
+    // daca nu avem DOAR clienti, afisam ca nu avem si continuam programul
+    if(numarClienti == 0)
+    {
+        fOutComenzi << "Nu exista clienti in magazin.";
+    }
+
+    // Dacă nu avem clienți
+    /*if (totalClienti == NULL)
+    {
+        fOutStocRamas << "\n";
+        stoculMagazinului.afiseazaStocRamas(fOutStocRamas);
+        return 0;
+    }*/
+
+
+    // daca am ajuns aici, inseamna ca avem stoc ramas si clienti in fisiere
+    fOutStocRamas << "Stoc ramas";
+    fOutStocRamas << "\n";
+
+    cout << "Numar clienti: " << numarClienti << "\n";
+    // Afișarea comenzilor clienților în consola și fișier
+    for (int i = 0; i < numarClienti; i++)
     {
         cout << totalClienti[i];
-        if(i!=numarClienti-1)
+        fOutComenzi << totalClienti[i];
+        if (i != numarClienti - 1)
         {
             cout << "\n\n";
-        }
-    }
-    for(int i = 0 ; i < numarClienti ; i++)
-    {
-        fOutComenzi << totalClienti[i];
-        if(i!=numarClienti-1)
-        {
             fOutComenzi << "\n\n";
         }
     }
+    cout << "\n\n";
+
+    Comanda stocFinalMagazin = actualizeazaStoc(stoculMagazinului, totalClienti, numarClienti);
+
+    stocFinalMagazin.afiseazaStocRamas(cout);
+    stocFinalMagazin.afiseazaStocRamas(fOutStocRamas);
 
     fOutComenzi.close();
+    fOutStocRamas.close();
 
-    /* Produs p1(1, "ana", 2, 3);
-     Produs p(p1);
-     p1.printProdus();
-     p.printProdus();
-
-     Produs p2 = p1;
-     p2.printProdus();
-
-     Produs p3;
-     p3.printProdus();
-     cout << p1;
-
-    */
-
-    Comanda c;
     return 0;
 }
