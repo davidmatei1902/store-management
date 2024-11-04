@@ -2,6 +2,7 @@
 #include <fstream>
 #include <istream>
 #include <string.h>
+#include <string>
 #include "Produs.h"
 #include "Comanda.h"
 #include "Client.h"
@@ -64,18 +65,16 @@ Comanda actualizeazaStoc(Comanda stoculMagazinului, Client *totalClienti, int nu
 Comanda citireStoc(std::ifstream &file)
 {
     int numberOfProducts;
-
-    // problem here
     file >> numberOfProducts;
     if (file.fail() || numberOfProducts <= 0)
     {
         cout << "n avem stoc";
-        return Comanda(); // Return an empty Comanda
+        return Comanda(); // intoarce obiect default , id -2, ca sa poata fi diferentiat in main de alte comenzi
     }
     file.ignore();
     cout << "Products number:" << numberOfProducts << endl;
 
-    // magazin cu id -1, restul numerelor nu conteaza
+    // magazin cu id -1, default , restul numerelor nu conteaza
     Comanda stocMagazin(-1, 19, 2, 2005, numberOfProducts);
 
     for (int i = 0; i < numberOfProducts; i++)
@@ -86,9 +85,6 @@ Comanda citireStoc(std::ifstream &file)
 
         file >> denumire >> pret >> cantitate;
 
-        /*cout << "Product: " << denumire
-                  << ", Price: " << pret
-                  << ", Quantity: " << cantitate << std::endl;*/
         stocMagazin.setProdus(i, denumire, pret, cantitate);
     }
 
@@ -99,12 +95,10 @@ Client *citireClienti(ifstream &file, int *numberOfClientsSentToMain, Comanda &s
 {
     int numberOfClients;
     file >> numberOfClients;
-    cout << numberOfClients << "------------------------\n";
     if (file.fail() || numberOfClients < 0)
     {
         cout << "n avem clienti";
-        /// out << "Nu exista clienti in magazin." << endl;
-        return NULL; // Return an empty
+        return NULL;
     }
     file.ignore();
 
@@ -112,23 +106,29 @@ Client *citireClienti(ifstream &file, int *numberOfClientsSentToMain, Comanda &s
     *numberOfClientsSentToMain = numberOfClients;
 
     Client *clienti = new Client[numberOfClients];
-    cout << "sunt in citireClienti si avem " << numberOfClients << " clienti.\n";
-    cout << "vezi ca da";
     if (!clienti)
     {
         cout << "Eroare de alocare a memoriei pentru clienți." << endl;
         return NULL;
     }
-    cout << "urmeaza sa alocam spatiu....";
     for (int i = 0; i < numberOfClients; i++)
     {
-        cout << "suntem in for";
+        cout << "Client " << i << "\n";
         char nume[50];
-        file.getline(nume, sizeof(nume));
-        // cout << nume << endl;
+        char prenume[50];
+
+        // old
+        // file.getline(nume, sizeof(nume) - 1);
+        file >> nume >> prenume;
+        file.ignore();
+
+        strcpy(nume, nume);
+        strcat(nume, " ");
+        strcat(nume, prenume);
+
+        cout << nume << "\n";
         int zi, luna, an, nrProduse;
         file >> zi >> luna >> an >> nrProduse;
-        // cout << zi << "/" << luna <<"/" << an << " - " << nrProduse << "\n";
         clienti[i].setNume(nume);
         Comanda comandaClient(i, zi, luna, an, nrProduse);
         for (int j = 0; j < nrProduse; j++)
@@ -137,21 +137,13 @@ Client *citireClienti(ifstream &file, int *numberOfClientsSentToMain, Comanda &s
             int numarDorit;
             file >> obiect >> numarDorit;
             file.ignore();
-            // cout << obiect<< "-\n";
 
             // gasim pretul produsul aferent in stocul magazinului
             float pret = gasestePret(stocMagazin, obiect);
             comandaClient.setProdus(j, obiect, pret, numarDorit);
-
-            // cout << obiect << " " << numarDorit << "\n";
         }
 
-        // cout << "Id: " << comandaClient.getId()<< "\n";
         clienti[i].setComanda(comandaClient);
-        // Comanda c = clienti[i].getComanda();
-        // cout << c.getId() << "\n";
-
-        // cout << clienti[i].getComanda();
     }
     return clienti;
 }

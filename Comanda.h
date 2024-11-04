@@ -5,10 +5,10 @@
 #include <ostream>
 #include <istream>
 
-class Comanda : public Produs
+class Comanda
 {
 protected:
-    int id = -2;
+    int id = -2;                  // id default
     int zi = 0, luna = 0, an = 0; // Data comenzii
     int nrProduse = 0;            // Numarul total de produse din comanda
     Produs *produse = NULL;       // Vector alocat dinamic pentru produsele din comanda

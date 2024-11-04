@@ -33,10 +33,7 @@ void Client::setNume(const char *nume)
 
 void Client::setComanda(const Comanda &comanda)
 {
-    // cout << "\nComanda primita: " << comanda << "\n";
     this->comanda = comanda;
-    //cout << "Id:" << this->comanda.getId() << "\n";
-    // cout << "Comanda copiata:" << this->comanda << "\n";
 }
 
 std::ostream &operator<<(std::ostream &out, const Client &c)
@@ -51,7 +48,7 @@ std::ostream &operator<<(std::ostream &out, const Client &c)
     float sum = 0;
     for (int i = 0; i < comanda.getNrProduse(); i++)
     {
-        Produs& p = comanda.getProdus(i);
+        Produs &p = comanda.getProdus(i);
         out << p.getCantitate() << " X " << p.getDenumire() << " (" << p.getPret() << ")" << "\n";
         sum += p.getPret() * p.getCantitate();
     }

@@ -45,7 +45,7 @@ int main(int argc, char *argv[])
     }
 
     // daca nu avem DOAR clienti, afisam ca nu avem si continuam programul
-    if(numarClienti == 0)
+    if (numarClienti == 0)
     {
         fOutComenzi << "Nu exista clienti in magazin.";
     }
@@ -57,7 +57,6 @@ int main(int argc, char *argv[])
         stoculMagazinului.afiseazaStocRamas(fOutStocRamas);
         return 0;
     }*/
-
 
     // daca am ajuns aici, inseamna ca avem stoc ramas si clienti in fisiere
     fOutStocRamas << "Stoc ramas";

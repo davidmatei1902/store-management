@@ -3,29 +3,19 @@
 
 using namespace std;
 
-//implementare clasa Produs
+// implementare clasa Produs
 
-Produs::Produs(const int id, const char* denumire, const float pret, const int cantitate) : id(id), cantitate(cantitate), pret(pret)
+Produs::Produs(const int id, const char *denumire, const float pret, const int cantitate) : id(id), cantitate(cantitate), pret(pret)
 {
-    cout << "s a initializat const de copiere pt produs";
 	strcpy(this->denumire, denumire);
-	/*if (denumire != NULL)
-	{
-		this->denumire = new char[strlen(denumire) + 1];
-		strcpy(this->denumire, denumire);
-	}
-	else
-	{
-		this->cantitate = NULL;
-	}*/
 }
 
-Produs::Produs(const Produs& p) : id(p.id), cantitate(p.cantitate), pret(p.pret)
+Produs::Produs(const Produs &p) : id(p.id), cantitate(p.cantitate), pret(p.pret)
 {
 	strcpy(denumire, p.denumire);
 }
 
-std::ostream& operator<<(std::ostream& out, const Produs& p)
+std::ostream &operator<<(std::ostream &out, const Produs &p)
 {
 	out << "Produs:\n";
 	out << "Id: " << p.id << "\n";
@@ -35,8 +25,9 @@ std::ostream& operator<<(std::ostream& out, const Produs& p)
 	return out;
 }
 
-std::istream& operator>>(std::istream& in, Produs& p) {
-	in.ignore(); // Ignorăm newline-ul rămas
+std::istream &operator>>(std::istream &in, Produs &p)
+{
+	in.ignore();								// Ignorăm newline-ul rămas
 	in.getline(p.denumire, sizeof(p.denumire)); // Citim denumirea
 	in >> p.pret;
 	in >> p.cantitate;
@@ -47,7 +38,7 @@ const int Produs::getId()
 {
 	return id;
 }
-const char* Produs::getDenumire()
+const char *Produs::getDenumire()
 {
 	return denumire;
 }
@@ -60,11 +51,14 @@ const int Produs::getCantitate()
 	return cantitate;
 }
 
-void Produs::setDenumire(const char* denumire) {
-	if (denumire == nullptr) {
+void Produs::setDenumire(const char *denumire)
+{
+	if (denumire == nullptr)
+	{
 		this->denumire[0] = '\0';
 	}
-	else {
+	else
+	{
 		strncpy(this->denumire, denumire, sizeof(this->denumire) - 1);
 		this->denumire[sizeof(this->denumire) - 1] = '\0'; // terminam cu \0
 	}
@@ -79,9 +73,10 @@ void Produs::setCantitate(const int cantitate)
 	this->cantitate = cantitate;
 }
 
-Produs& Produs::operator=(const Produs& p)
+Produs &Produs::operator=(const Produs &p)
 {
-	if (this != &p) {
+	if (this != &p)
+	{
 
 		this->pret = p.pret;
 		this->cantitate = p.cantitate;
@@ -102,4 +97,3 @@ void Produs::printProdus() const
 	cout << "Cantitate: " << cantitate << endl;
 	cout << "\n";
 }
-

@@ -94,9 +94,6 @@ Comanda &Comanda::operator=(const Comanda &c)
     {
         return *this;
     }
-
-    // this->Produs::operator=(c);
-
     this->id = c.id;
     this->zi = c.zi;
     this->luna = c.luna;
