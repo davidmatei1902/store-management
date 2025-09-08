@@ -1,19 +1,21 @@
-# Matei David - 322 AB
+# Store Data Management
 
-## Ce sistem de operare? Ce IDE?
+This project involves creating a program in **C++** for managing store data, utilizing **object-oriented programming (OOP)** principles and handling text files for input and output operations.
 
-- Windows 10
-- Visual Studio Code (_pentru testare makefile_) si CodeBlocks (_pentru rulare unele teste locale_)
+The program requires two input files:
 
-## Clase Folosite
+- `produse.txt` – Contains the store's product list, where each product has a name, price, and available quantity.
+- `clienti.txt` – Contains client information along with their orders. Each client has a collection of orders specifying which products were ordered and in what quantities.
+
+## Classes Used
 
 ```cpp
 class Produs {
-    static int nextId;              // folosit pentru instantierea id ul const
-    const int id = nextId++;        // Cod unic al produsului
-    char denumire[50] = "";         // Denumirea produsului (șir de caractere)
-    float pret = 0;                 // Prețul produsului
-    int cantitate = 0;              // Cantitatea pe stoc a produsului
+    static int nextId;              // Used for generating unique IDs
+    const int id = nextId++;        // Unique product ID
+    char denumire[50] = "";         // Product name
+    float pret = 0;                 // Product price
+    int cantitate = 0;              // Quantity in stock
 public:
     ...
 }
@@ -21,10 +23,10 @@ public:
 class Comanda
 {
 protected:
-    int id = -2;                  // Id default
-    int zi = 0, luna = 0, an = 0; // Data comenzii
-    int nrProduse = 0;            // Numarul total de produse din comanda
-    Produs *produse = NULL;       // Vector alocat dinamic pentru produsele din comanda
+    int id = -2;                  // Default ID
+    int zi = 0, luna = 0, an = 0; // Order date
+    int nrProduse = 0;            // Total number of products in the order
+    Produs *produse = NULL;       // Dynamically allocated array of products
 public:
     ...
 }
@@ -32,52 +34,48 @@ public:
 class Client
 {
 private:
-    char nume[60];   // Numele clientului
-    Comanda comanda; // Comanda clientului
+    char nume[60];   // Client name
+    Comanda comanda; // Client's order
 public:
     ...
 }
 ```
 
-## Explicatia Temei
+## Project Explanation
 
-- Programul citeste din 2 fisiere transmise ca parametrii in main date referitoare la **stocul unui magazin**(_argv[1]_) si **clientii magazinului** (_argv[2]_), de forma:
+- The program reads from two files passed as command-line arguments in `main`: the **store stock** (`argv[1]`) and the **store clients** (`argv[2]`), formatted as follows:
 
   ```cpp
     teste/input/testX/produse.txt       // argv[1]
     teste/input/testX/clienti.txt       // argv[2]
   ```
 
-  - x -> numarul testuluia ferent
+  - x -> the test number
 
-- Programul creeaza fisierele de output aferente testelor si citeste stocul magazinului din fisierul **produse.txt** astfel:
+- The program creates output files for each test and reads the store stock from the file produse.txt as follows:
 
 ```cpp
  Comanda stoculMagazinului = citireStoc(fProduse);
 ```
 
-functie care citeste din fisier si salveaza datele in obiectul **stoculMagazinului**.
+This function reads from the file and stores the data in the **stoculMagazinului** object.
 
-- fProduse -> fisierul de unde se citesc
-  **produsele din stocul magazinului**.
-- Stocul Magazinului nefiind altceva decat o "comanda" in sine, doar ca nu ne intereseaza campurile, id, zi, luna, an ...
+- `fProduse` → the file from which the **store products** are read.  
+- The store stock is essentially treated as a "Comanda" object itself, but fields like id, day, month, year are ignored.
 
-- Urmeaza citirea din fisierul **clienti.txt** si salvarea tuturor clientilor in main pentru ulterioara procesare, astfel:
+Next, the program reads from the file **clienti.txt** and stores all clients in `main` for further processing, as follows:
 
 ```cpp
 int numarClienti = 0;
-    Client *totalClienti = citireClienti(fClienti, &numarClienti, stoculMagazinului, fOutComenzi);
+Client *totalClienti = citireClienti(fClienti, &numarClienti, stoculMagazinului, fOutComenzi);
 ```
+Each element is read one by one, and the read data is stored in objects.
 
-citire care se face din nou element cu element, urmand ca **datele citite** sa fi introduse in **obiecte**.
-
-- In main, se apeleaza functia **actualizeazaStoc**, functie care intoarce stocul actualizat, dupa ce fiecare client si-a plasat comanda.
+In `main`, the function **actualizeazaStoc** is called, which returns the updated stock after each client has placed their order:
 
 ```cpp
 Comanda stocFinalMagazin = actualizeazaStoc(stoculMagazinului, totalClienti, numarClienti);
 ```
+- The **actualizeazaStoc** function iterates through all clients and then through each order placed by the clients, searching for the product by name in the current stock. If found, the stock is updated by **subtracting** the quantity ordered by the client from the available quantity in stock.
 
-- Functia **actualizeazaStoc** itereaza prin toti clientii, ulterior prin fiecare comanda plasata de clienti, cautand produsul cu numele celui aflat inca in stoc.Daca il gaseste, stocul curent este actualizat, **scazand** practic produsul/produsele clientului (cantitatea lor) din cantitatea din stoc.
-- La final, se paseaza stocul actualizat in main, unde se afiseaza corespunzator.
-
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/dWp6iS_E)
+- Finally, the updated stock is returned to main, where it is displayed accordingly.
